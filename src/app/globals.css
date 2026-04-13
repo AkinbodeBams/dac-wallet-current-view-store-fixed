@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+@theme {
+  --font-vietnam: "Be Vietnam Pro", sans-serif;
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --muted: #64748b;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-soft: #eef2ff;
+  --border: rgba(15, 23, 42, 0.08);
+  --primary: #5b5cf0;
+  --primary-dark: #4848df;
+  --primary-foreground: #ffffff;
+  --accent: #a855f7;
+  --hero-from: #0b1024;
+  --hero-via: #2436a8;
+  --hero-to: #7c3aed;
+  --card-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+  --section-glow: radial-gradient(
+    circle at top,
+    rgba(99, 102, 241, 0.14),
+    transparent 60%
+  );
+}
+
+.dark {
+  --background: #030712;
+  --foreground: #f8fafc;
+  --muted: #94a3b8;
+  --surface: rgba(15, 23, 42, 0.72);
+  --surface-soft: #0b1120;
+  --border: rgba(255, 255, 255, 0.1);
+  --primary: #7c8cff;
+  --primary-dark: #6172ff;
+  --primary-foreground: #ffffff;
+  --accent: #c084fc;
+  --hero-from: #020617;
+  --hero-via: #111c4d;
+  --hero-to: #4c1d95;
+  --card-shadow: 0 20px 60px rgba(2, 6, 23, 0.45);
+  --section-glow: radial-gradient(
+    circle at top,
+    rgba(124, 140, 255, 0.12),
+    transparent 60%
+  );
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: "Be Vietnam Pro", sans-serif;
+    background:
+      var(--section-glow),
+      linear-gradient(
+        180deg,
+        var(--background) 0%,
+        color-mix(in srgb, var(--background) 90%, white 10%) 100%
+      );
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  img {
+    user-select: none;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply relative overflow-hidden;
+  }
+
+  .section-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--foreground) 6%, transparent)
+    );
+  }
+
+  .glass-card {
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+    @apply border backdrop-blur-xl;
+  }
+
+  .wallet-shell-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    .wallet-shell-grid {
+      grid-template-columns: 280px minmax(0, 1fr);
+    }
+  }
+
+  .gradient-hero {
+    background:
+      radial-gradient(
+        circle at 20% 20%,
+        rgba(255, 255, 255, 0.14),
+        transparent 26%
+      ),
+      radial-gradient(
+        circle at 80% 15%,
+        rgba(255, 255, 255, 0.08),
+        transparent 20%
+      ),
+      linear-gradient(
+        135deg,
+        var(--hero-from) 0%,
+        var(--hero-via) 52%,
+        var(--hero-to) 100%
+      );
+  }
+
+  .gradient-text {
+    background-image: linear-gradient(135deg, #f14dff 0%, #e38300 85%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-stat {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-footer,
+  .gradient-cta,
+  .gradient-services {
+    background: transparent;
+  }
+
+  .site-container {
+    width: min(100%, 1440px);
+    margin-inline: auto;
+  }
+
+  .hero-bottom-fade {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 180px;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      color-mix(in srgb, var(--background) 18%, transparent) 40%,
+      var(--background) 100%
+    );
+  }
+
+  .auth-card {
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+    @apply w-full max-w-md rounded-[2rem] border p-8 backdrop-blur-xl;
+  }
+
+  .coin-marquee {
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+
+  .float-animation {
+    animation: floatY 6s ease-in-out infinite;
+  }
+
+  .float-animation-reverse {
+    animation: floatYReverse 7s ease-in-out infinite;
+  }
+
+  .float-animation-slow {
+    animation: floatY 9s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .bg-background {
+    background-color: var(--background);
+  }
+  .bg-surface {
+    background: var(--surface);
+  }
+  .bg-surface-soft {
+    background-color: var(--surface-soft);
+  }
+  .text-foreground {
+    color: var(--foreground);
+  }
+  .text-muted {
+    color: var(--muted);
+  }
+  .border-theme,
+  .border-border {
+    border-color: var(--border);
+  }
+  .text-crazy {
+    color: var(--foreground);
+  }
+  .shadow-card-shadow {
+    box-shadow: var(--card-shadow);
+  }
+}
+
+.gradient-text-rotator,
+.gradient-text-rotator span,
+.gradient-text-rotator div {
+  background: linear-gradient(135deg, #f14dff, #e38300) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  display: inline-block !important;
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes floatYReverse {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(14px);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .float-animation,
+  .float-animation-reverse,
+  .float-animation-slow,
+  .coin-marquee {
+    animation: none !important;
+  }
+}
+
+/* Darker custom vertical scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(
+    --surface-soft
+  ); /* already dark in dark mode, but we can force darker */
+  border-radius: 10px;
+}
+
+/* Darker thumb: use primary but with higher opacity / darker variant */
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--primary) 60%, #000000);
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--primary) 60%, #000000)
+    var(--surface-soft);
+}
